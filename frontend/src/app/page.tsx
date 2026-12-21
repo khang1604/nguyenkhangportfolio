@@ -10,6 +10,7 @@ import {
   Layers,
   Send,
   ExternalLink,
+  Download,
   Lock,
   CheckCircle2,
   AlertCircle,
@@ -29,6 +30,7 @@ import { ThemeProvider, useTheme } from '@/core/theme/ThemeContext';
 import { LanguageProvider, useLanguage } from '@/core/i18n/LanguageContext';
 import { RevealOnScroll } from '@/components/common/RevealOnScroll';
 import { BackgroundEffect } from '@/components/common/BackgroundEffect';
+import { PROJECTS, type ProjectItem } from '@/data/projects';
 
 // Zod Contact Form Schema
 const ContactSchema = z.object({
@@ -39,201 +41,6 @@ const ContactSchema = z.object({
 });
 
 type ContactFormData = z.infer<typeof ContactSchema>;
-
-interface LocalizedItem {
-  vi: string;
-  en: string;
-}
-
-interface ProjectItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  description: LocalizedItem;
-  architecture: LocalizedItem;
-  keyPoints: LocalizedItem[];
-  tags: string[];
-  demoUrl?: string;
-  githubUrl?: string;
-  isPrivate?: boolean;
-  metrics: LocalizedItem;
-}
-
-const PROJECTS: ProjectItem[] = [
-  {
-    id: 'doanhoi',
-    title: 'Cổng Thông Tin Đoàn - Hội HUTECH',
-    subtitle: 'doanhoihutech.vn',
-    category: 'WEB APP',
-    description: {
-      vi: 'Trang thông tin điện tử và quản lý hoạt động của Đoàn Thanh niên – Hội Sinh viên Trường Đại học Công nghệ TP.HCM (HUTECH). Hệ thống phục vụ đăng tải tin tức, văn bản và thông tin sự kiện cho sinh viên.',
-      en: 'Web portal and activity management system for the Youth Union and Student Association of HUTECH University. It publishes news, documents, and event information for students.',
-    },
-    architecture: {
-      vi: 'Ứng dụng xây dựng bằng Next.js kết hợp Mantine UI, hỗ trợ hiển thị trên cả máy tính và điện thoại. Dữ liệu bài viết, văn bản và thông tin hoạt động được lưu trữ trên MongoDB. Hình ảnh và tài liệu đính kèm được tải lên và phân phối qua Cloudinary.',
-      en: 'Built with Next.js and Mantine UI for desktop and mobile browsers. Articles, documents, and activity records are stored in MongoDB, while images and media files are hosted and served through Cloudinary.',
-    },
-    keyPoints: [
-      {
-        vi: 'Đăng tải tin tức, thông báo, văn bản hướng dẫn và lịch trình sự kiện phong trào',
-        en: 'Publishes news, announcements, guidelines, and student event schedules',
-      },
-      {
-        vi: 'Trang quản trị nội dung (CMS) dành cho ban biên tập cập nhật bài viết và biểu mẫu',
-        en: 'Content management interface for editors to update articles and forms',
-      },
-      {
-        vi: 'Đã bàn giao và đang vận hành thực tế tại địa chỉ doanhoihutech.vn',
-        en: 'Handed over and currently operating at doanhoihutech.vn',
-      },
-    ],
-    tags: ['Next.js', 'Mantine UI', 'MongoDB', 'Cloudinary'],
-    demoUrl: 'https://doanhoihutech.vn/',
-    isPrivate: true,
-    metrics: {
-      vi: 'Đang vận hành • doanhoihutech.vn',
-      en: 'In production • doanhoihutech.vn',
-    },
-  },
-  {
-    id: 'inventory',
-    title: 'VioWare — Smart Inventory Manager',
-    subtitle: 'Phần mềm quản lý kho',
-    category: 'DESKTOP APP',
-    description: {
-      vi: 'Đồ án quản lý kho xây dựng bằng C# và Windows Forms, phục vụ theo dõi hàng hóa tại nhiều kho. Hệ thống kết nối SQL Server, quản lý quy trình nhập/xuất và ghi nhận lịch sử thay đổi tồn kho.',
-      en: 'Warehouse management application built with C# and Windows Forms for tracking goods across multiple warehouses. Connects to SQL Server, manages receipt/issue workflows, and records stock history.',
-    },
-    architecture: {
-      vi: 'Ứng dụng sử dụng .NET 10, Windows Forms, AntdUI, SQL Server, Entity Framework Core và ADO.NET. Mã nguồn tách thành các phần giao diện (UI), xử lý nghiệp vụ và phân quyền (Business), truy cập dữ liệu (Data) và tiện ích dùng chung (Common). Chỉ phiếu hoàn tất mới cập nhật tồn kho; việc lưu phiếu, thay đổi tồn và ghi lịch sử được thực hiện trong cùng giao dịch. Bộ cài Windows x64 được đóng gói bằng Inno Setup kèm .NET runtime.',
-      en: 'Uses .NET 10, Windows Forms, AntdUI, SQL Server, Entity Framework Core, and ADO.NET. Separated into UI, Business, Data, and Common layers. Only completed slips update stock balances; saving slips, changing stock, and logging history run in the same transaction. Packaged as a Windows x64 installer with Inno Setup.',
-    },
-    keyPoints: [
-      {
-        vi: 'Quản lý sản phẩm, danh mục, nhà cung cấp, kho và theo dõi tồn theo từng sản phẩm–kho',
-        en: 'Manages products, categories, suppliers, warehouses, and per-warehouse stock levels',
-      },
-      {
-        vi: 'Lập phiếu nhập/xuất, gửi duyệt, duyệt, từ chối, hủy, hoàn tất phiếu và chuyển hàng giữa hai kho',
-        en: 'Creates receipt/issue slips through submission, approval, rejection, cancellation, completion, and stock transfers',
-      },
-      {
-        vi: 'Cảnh báo hết hàng, sắp hết, vượt mức tồn; xuất báo cáo Excel bằng ClosedXML và in phiếu A4 PDF bằng QuestPDF',
-        en: 'Alerts on out-of-stock, low-stock, and over-capacity items; exports Excel via ClosedXML and prints A4 PDF slips with QuestPDF',
-      },
-    ],
-    tags: ['.NET 10', 'C#', 'SQL Server', 'EF Core', 'WinForms', 'AntdUI', 'QuestPDF', 'Inno Setup'],
-    githubUrl: 'https://github.com/khang1604/SmartInventoryManager',
-    metrics: {
-      vi: '.NET 10 & WinForms • Quản lý đa kho',
-      en: '.NET 10 & WinForms • Multi-warehouse',
-    },
-  },
-  {
-    id: 'playmusic',
-    title: 'PlayMusic Studio',
-    subtitle: 'Phần mềm phát nhạc sự kiện & Soundboard',
-    category: 'DESKTOP APP',
-    description: {
-      vi: 'Phần mềm phát âm thanh và soundboard phục vụ kỹ thuật viên âm thanh chạy nhạc sự kiện, hội nghị và sân khấu trên Ubuntu Linux và Windows. Giao diện dạng bàn phím Launchpad giúp gán phím tắt và phát nhạc nhanh.',
-      en: 'Audio playback and soundboard software for running live event, conference, and stage cues on Ubuntu Linux and Windows. Provides a grid interface for assigning hotkeys and triggering tracks.',
-    },
-    architecture: {
-      vi: 'Ứng dụng xây dựng bằng Tauri v2 (Rust) kết hợp React 19 và TypeScript. File âm thanh được giải nén sẵn vào bộ nhớ để phát ngay khi bấm phím mà không chờ đọc ổ đĩa. Cột đo âm lượng Stereo L/R vẽ bằng Canvas 2D và tự dừng vẽ khi không có nhạc phát. Phần mềm đóng gói sẵn bộ cài .deb, .AppImage cho Linux và .exe, .msi cho Windows.',
-      en: 'Built with Tauri v2 (Rust), React 19, and TypeScript. Audio files are decoded into memory upfront so tracks play immediately on key press without waiting for disk reads. The Stereo L/R level meter renders on 2D Canvas and pauses when idle. Packaged as .deb and .AppImage for Linux, and .exe and .msi for Windows.',
-    },
-    keyPoints: [
-      {
-        vi: 'Lưới 20 ô mặc định gán sẵn phím tắt (1-0, Q-P), tự động thêm ô mới khi kéo thả nhiều file nhạc vào ứng dụng',
-        en: 'Default 20-slot grid mapped to keys (1-0, Q-P) that automatically adds new slots when dropping multiple audio files',
-      },
-      {
-        vi: 'Hỗ trợ chế độ phát đè nhiều hiệu ứng cùng lúc (Đa âm) hoặc tự giảm âm lượng bài cũ khi chuyển bài mới (Độc quyền)',
-        en: 'Supports playing multiple tracks simultaneously (Polyphonic) or fading out the previous track when starting a new one (Exclusive)',
-      },
-      {
-        vi: 'Đặt điểm bắt đầu phát (Cue In) cho từng bài và lưu danh sách nhạc, màu sắc, phím tắt thành file cấu hình .json',
-        en: 'Sets custom start offsets (Cue In) per track and saves track lists, colors, and hotkeys as .json preset files',
-      },
-    ],
-    tags: ['Tauri v2', 'Rust', 'React 19', 'TypeScript', 'Web Audio API', 'Canvas 2D'],
-    demoUrl: 'https://github.com/khang1604/playmusic/releases/tag/v1.0.11',
-    githubUrl: 'https://github.com/khang1604/playmusic',
-    metrics: {
-      vi: 'Tauri v2 & Rust • Ubuntu Linux & Windows',
-      en: 'Tauri v2 & Rust • Ubuntu Linux & Windows',
-    },
-  },
-  {
-    id: 'multiagents',
-    title: 'Multi Agents',
-    subtitle: 'Công cụ điều phối các AI CLI lập trình',
-    category: 'CLI TOOL',
-    description: {
-      vi: 'Công cụ dòng lệnh phối hợp các AI CLI (Antigravity, Codex, Claude Code, Copilot) để lập kế hoạch, viết mã, chạy kiểm thử và xem lại thay đổi ngay trên máy cục bộ.',
-      en: 'Command-line tool that coordinates coding CLIs (Antigravity, Codex, Claude Code, Copilot) for planning, coding, running tests, and reviewing changes locally.',
-    },
-    architecture: {
-      vi: 'Viết bằng thư viện chuẩn Python 3.11+ và Git. Mỗi tác vụ được tách ra chạy trong một Git worktree tạm thời để không ảnh hưởng đến nhánh code đang làm việc. Khi agent viết mã xong, công cụ tự chạy lệnh test của dự án rồi mới hiển thị bản so sánh (diff) để người dùng chọn nhận toàn bộ hoặc từng file. Hỗ trợ lưu trạng thái để chạy tiếp khi bị ngắt giữa chừng.',
-      en: 'Written using the Python 3.11+ standard library and Git. Each task runs inside a temporary Git worktree so active working files remain untouched. After coding finishes, the tool runs the project test command and presents a diff for accepting all changes or individual files. Saves checkpoints to resume interrupted tasks.',
-    },
-    keyPoints: [
-      {
-        vi: 'Giao việc trực tiếp từ terminal bằng lệnh ma "yêu cầu" và theo dõi tiến độ theo thời gian thực',
-        en: 'Dispatches tasks from the terminal via `ma "task"` and follows progress in real time',
-      },
-      {
-        vi: 'Tự chạy kiểm thử trong Git worktree riêng và cho phép xem trước thay đổi (ma review, ma diff) trước khi áp dụng',
-        en: 'Runs project tests in an isolated Git worktree and lets users preview diffs before applying changes',
-      },
-      {
-        vi: 'Tích hợp với VS Code qua lệnh ma open, Copilot Chat @hub và giao thức MCP',
-        en: 'Integrates with VS Code via `ma open`, Copilot Chat `@hub`, and an MCP server',
-      },
-    ],
-    tags: ['Python 3.11', 'Git Worktrees', 'MCP Protocol', 'VS Code Extension'],
-    githubUrl: 'https://github.com/khang1604/multi_agents',
-    metrics: {
-      vi: 'Python & Git Worktree • Chạy cục bộ',
-      en: 'Python & Git Worktree • Local execution',
-    },
-  },
-  {
-    id: 'portfolio',
-    title: 'NguyenKhangPortfolio',
-    subtitle: 'Trang web giới thiệu dự án cá nhân',
-    category: 'WEB APP',
-    description: {
-      vi: 'Trang web cá nhân tổng hợp thông tin kỹ năng, các dự án đã làm và biểu mẫu liên hệ, hỗ trợ chuyển đổi giao diện sáng/tối và tiếng Việt/tiếng Anh.',
-      en: 'Personal website summarizing skills, completed projects, and a contact form, with light/dark theme switching and Vietnamese/English language support.',
-    },
-    architecture: {
-      vi: 'Xây dựng bằng Next.js 15 App Router, React 19 và Tailwind CSS v4. Dữ liệu nhập từ biểu mẫu liên hệ được kiểm tra bằng Zod. Trang web cấu hình các HTTP security headers (HSTS, X-Frame-Options, Permissions-Policy) và tạo mã nonce riêng cho mỗi request trong Middleware để áp dụng Content-Security-Policy.',
-      en: 'Built with Next.js 15 App Router, React 19, and Tailwind CSS v4. Contact form inputs are validated using Zod. Configures HTTP security headers (HSTS, X-Frame-Options, Permissions-Policy) and generates a per-request nonce in Middleware for Content-Security-Policy.',
-    },
-    keyPoints: [
-      {
-        vi: 'Chuyển đổi giao diện Sáng / Tối và ngôn ngữ Tiếng Việt / Tiếng Anh, tự lưu lựa chọn trong trình duyệt',
-        en: 'Switches between Light / Dark themes and Vietnamese / English languages, saving preferences in the browser',
-      },
-      {
-        vi: 'Hiển thị tương thích trên cả màn hình máy tính và điện thoại với menu thu gọn',
-        en: 'Adapts layout across desktop and mobile screens with a collapsible navigation menu',
-      },
-      {
-        vi: 'Kiểm tra hợp lệ dữ liệu biểu mẫu bằng Zod và cấu hình các header bảo mật HTTP',
-        en: 'Validates form fields with Zod and configures standard HTTP security headers',
-      },
-    ],
-    tags: ['Next.js 15', 'React 19', 'Tailwind CSS', 'TypeScript', 'Zod'],
-    githubUrl: 'https://github.com/khang1604/nguyenkhangportfolio',
-    metrics: {
-      vi: 'Next.js 15 & Tailwind CSS • Sáng / Tối',
-      en: 'Next.js 15 & Tailwind CSS • Light / Dark',
-    },
-  },
-];
 
 function PortfolioAppContent() {
   const { theme, toggleTheme } = useTheme();
@@ -271,6 +78,161 @@ function PortfolioAppContent() {
     });
     setFormData({ name: '', email: '', subject: '', message: '' });
   };
+
+  const realWorldProjects = PROJECTS.filter((project) => project.group === 'real-world');
+  const courseworkProjects = PROJECTS.filter((project) => project.group === 'coursework');
+
+  const renderProjectCard = (project: ProjectItem, index: number) => (
+    <RevealOnScroll
+      key={project.id}
+      animation="fade-up"
+      delayMs={(index % 2) * 150}
+    >
+      <div className="group relative p-4 sm:p-6 rounded-xl border theme-card hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between h-full shadow-lg">
+        <div className="space-y-4">
+          {/* Category & Links Header */}
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-mono-tech font-semibold px-2.5 py-1 rounded border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+              {project.category}
+            </span>
+
+            <div className="flex items-center gap-2">
+              {project.isPrivate && (
+                <span
+                  title={t.projects.privateRepo}
+                  aria-label={t.projects.privateRepo}
+                  className="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                </span>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t.projects.sourceCode}
+                  aria-label={`${t.projects.sourceCode} - ${project.title}`}
+                  className="w-8 h-8 rounded-full border theme-card flex items-center justify-center hover:text-cyan-400 transition-colors"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                </a>
+              )}
+              {project.downloadUrl && (
+                <a
+                  href={project.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t.projects.download}
+                  aria-label={`${t.projects.download} - ${project.title}`}
+                  className="w-8 h-8 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center hover:bg-emerald-500/20 transition-colors"
+                  style={{ color: 'var(--accent-emerald)' }}
+                >
+                  <Download className="w-4 h-4" />
+                </a>
+              )}
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t.projects.liveDemo}
+                  aria-label={`${t.projects.liveDemo} - ${project.title}`}
+                  className="w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 hover:bg-cyan-500/20 transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-xl font-bold font-mono-tech group-hover:text-cyan-400 transition-colors">
+              {project.title}
+            </h4>
+            <p className="text-xs font-mono-tech mt-0.5" style={{ color: 'var(--muted)' }}>
+              {project.subtitle[language]}
+            </p>
+          </div>
+
+          <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+            {project.description[language]}
+          </p>
+
+          <div className="text-xs font-mono-tech text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-md inline-block">
+            {project.metrics[language]}
+          </div>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="text-xs px-2 py-0.5 rounded border"
+                style={{
+                  backgroundColor: 'var(--card-hover)',
+                  borderColor: 'var(--border)',
+                  color: 'var(--muted)',
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-6">
+          <button
+            type="button"
+            onClick={() => setSelectedProject(project)}
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border theme-card text-sm font-medium hover:border-cyan-500/40 hover:text-cyan-400 transition-all cursor-pointer"
+          >
+            <span>{t.projects.viewDetails}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </RevealOnScroll>
+  );
+
+  const renderProjectSection = (
+    title: string,
+    subtitle: string,
+    items: ProjectItem[],
+    icon: React.ReactNode,
+    withDivider = false
+  ) => (
+    <div
+      className={withDivider ? 'space-y-6 pt-8 border-t' : 'space-y-6'}
+      style={withDivider ? { borderColor: 'var(--border)' } : undefined}
+    >
+      <RevealOnScroll animation="fade-up">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2.5">
+            {icon}
+            <h3 className="text-lg sm:text-xl font-bold font-mono-tech">{title}</h3>
+            <span
+              className="text-xs font-mono-tech px-2 py-0.5 rounded-full border"
+              style={{
+                backgroundColor: 'var(--card)',
+                borderColor: 'var(--border)',
+                color: 'var(--muted)',
+              }}
+            >
+              {items.length}
+            </span>
+          </div>
+          <p className="text-sm" style={{ color: 'var(--muted)' }}>
+            {subtitle}
+          </p>
+        </div>
+      </RevealOnScroll>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {items.map((project, index) => renderProjectCard(project, index))}
+      </div>
+    </div>
+  );
 
   return (
     <div
@@ -586,7 +548,7 @@ function PortfolioAppContent() {
                   <span>{t.skills.frontend}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Tauri v2', 'Mantine UI'].map(
+                  {['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'Tauri v2', 'Mantine UI'].map(
                     (tech) => (
                       <span
                         key={tech}
@@ -609,7 +571,7 @@ function PortfolioAppContent() {
                   <span>{t.skills.backend}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {['.NET 10', 'C#', 'Rust', 'Node.js', 'FastAPI', 'EF Core', 'ADO.NET'].map(
+                  {['.NET 10', 'C#', 'Python', 'Rust', 'Node.js', 'FastAPI', 'EF Core', 'ADO.NET'].map(
                     (tech) => (
                       <span
                         key={tech}
@@ -632,7 +594,7 @@ function PortfolioAppContent() {
                   <span>{t.skills.database}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {['SQL Server', 'MongoDB', 'PostgreSQL', 'Redis', 'Cloudinary', 'Docker', 'Inno Setup'].map(
+                  {['SQL Server', 'MongoDB', 'PostgreSQL', 'Neon', 'SQLite', 'Redis', 'Cloudinary', 'Docker', 'Inno Setup'].map(
                     (tech) => (
                       <span
                         key={tech}
@@ -655,7 +617,7 @@ function PortfolioAppContent() {
                   <span>{t.skills.architecture}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {['Clean Architecture', 'Multi-Agents', 'MCP Protocol', 'Git Worktrees', 'Zod', 'AppSec'].map(
+                  {['Clean Architecture', 'Web Crypto / ECC', 'OR-Tools', 'XGBoost', 'Multi-Agents', 'MCP Protocol', 'Git Worktrees', 'Zod', 'Vitest', 'AppSec'].map(
                     (tech) => (
                       <span
                         key={tech}
@@ -673,7 +635,7 @@ function PortfolioAppContent() {
         </section>
 
         {/* FEATURED PROJECTS */}
-        <section id="projects" className="space-y-8 scroll-mt-24">
+        <section id="projects" className="space-y-10 scroll-mt-24">
           <RevealOnScroll animation="fade-up">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 text-xs font-mono-tech text-cyan-400 tracking-wider uppercase">
@@ -689,103 +651,20 @@ function PortfolioAppContent() {
             </div>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {PROJECTS.map((project, index) => (
-              <RevealOnScroll
-                key={project.id}
-                animation="fade-up"
-                delayMs={(index % 2) * 150}
-              >
-                <div className="group relative p-4 sm:p-6 rounded-xl border theme-card hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between h-full shadow-lg">
-                  <div className="space-y-4">
-                    {/* Category & Links Header */}
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono-tech font-semibold px-2.5 py-1 rounded border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
-                        {project.category}
-                      </span>
-
-                      <div className="flex items-center gap-2">
-                        {project.isPrivate && (
-                          <span
-                            title={t.projects.privateRepo}
-                            className="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400"
-                          >
-                            <Lock className="w-3.5 h-3.5" />
-                          </span>
-                        )}
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={t.projects.sourceCode}
-                            className="w-8 h-8 rounded-full border theme-card flex items-center justify-center hover:text-cyan-400 transition-colors"
-                          >
-                            <GithubIcon className="w-4 h-4" />
-                          </a>
-                        )}
-                        {project.demoUrl && (
-                          <a
-                            href={project.demoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={t.projects.liveDemo}
-                            className="w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 hover:bg-cyan-500/20 transition-colors"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-
-                    <div>
-                      <h3 className="text-xl font-bold font-mono-tech group-hover:text-cyan-400 transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-xs font-mono-tech mt-0.5" style={{ color: 'var(--muted)' }}>
-                        {project.subtitle}
-                      </p>
-                    </div>
-
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-                      {project.description[language]}
-                    </p>
-
-                    <div className="text-xs font-mono-tech text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-md inline-block">
-                      {project.metrics[language]}
-                    </div>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs px-2 py-0.5 rounded border"
-                          style={{
-                            backgroundColor: 'var(--card-hover)',
-                            borderColor: 'var(--border)',
-                            color: 'var(--muted)',
-                          }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-6">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border theme-card text-sm font-medium hover:border-cyan-500/40 hover:text-cyan-400 transition-all cursor-pointer"
-                    >
-                      <span>{t.projects.viewDetails}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </RevealOnScroll>
-            ))}
+          <div className="space-y-10">
+            {renderProjectSection(
+              t.projects.realWorldTitle,
+              t.projects.realWorldSubtitle,
+              realWorldProjects,
+              <Briefcase className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+            )}
+            {renderProjectSection(
+              t.projects.courseworkTitle,
+              t.projects.courseworkSubtitle,
+              courseworkProjects,
+              <GraduationCap className="w-4 h-4 text-blue-400 flex-shrink-0" />,
+              true
+            )}
           </div>
         </section>
 
@@ -1017,7 +896,7 @@ function PortfolioAppContent() {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
               {selectedProject.githubUrl && (
                 <a
                   href={selectedProject.githubUrl}
@@ -1027,6 +906,18 @@ function PortfolioAppContent() {
                 >
                   <GithubIcon className="w-4 h-4" />
                   <span>{t.projects.sourceCode}</span>
+                </a>
+              )}
+              {selectedProject.downloadUrl && (
+                <a
+                  href={selectedProject.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-sm font-medium hover:bg-emerald-500/20 transition-colors"
+                  style={{ color: 'var(--accent-emerald)' }}
+                >
+                  <Download className="w-4 h-4" />
+                  <span>{t.projects.download}</span>
                 </a>
               )}
               {selectedProject.demoUrl && (

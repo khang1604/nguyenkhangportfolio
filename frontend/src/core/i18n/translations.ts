@@ -36,12 +36,17 @@ export interface TranslationDictionary {
     badge: string;
     title: string;
     subtitle: string;
+    realWorldTitle: string;
+    realWorldSubtitle: string;
+    courseworkTitle: string;
+    courseworkSubtitle: string;
     viewDetails: string;
     modalTitle: string;
     architectureTitle: string;
     featuresTitle: string;
     close: string;
     liveDemo: string;
+    download: string;
     sourceCode: string;
     privateRepo: string;
     clientProject: string;
@@ -102,13 +107,18 @@ export const translations: Record<Language, TranslationDictionary> = {
     projects: {
       badge: 'Dự án',
       title: 'Các dự án đã thực hiện',
-      subtitle: 'Các phần mềm, công cụ và ứng dụng web được xây dựng trong quá trình học tập và làm việc.',
+      subtitle: 'Các phần mềm, công cụ và ứng dụng web được phân tách giữa dự án thực tế và đồ án môn học.',
+      realWorldTitle: 'Dự án thực tế',
+      realWorldSubtitle: 'Các sản phẩm web, phần mềm desktop và công cụ xây dựng cho nhu cầu vận hành và sử dụng thực tế.',
+      courseworkTitle: 'Đồ án môn học',
+      courseworkSubtitle: 'Các đồ án chuyên ngành có mã nguồn công khai trong lĩnh vực bảo mật, trí tuệ nhân tạo và kỹ thuật phần mềm.',
       viewDetails: 'Xem chi tiết',
       modalTitle: 'Thông tin dự án',
       architectureTitle: 'Công nghệ và tổ chức mã nguồn',
       featuresTitle: 'Chức năng chính',
       close: 'Đóng',
       liveDemo: 'Mở liên kết',
+      download: 'Tải bộ cài',
       sourceCode: 'Mã nguồn GitHub',
       privateRepo: 'Mã nguồn riêng tư',
       clientProject: 'Dự án thực tế',
@@ -167,13 +177,18 @@ export const translations: Record<Language, TranslationDictionary> = {
     projects: {
       badge: 'Projects',
       title: 'Completed Projects',
-      subtitle: 'Software applications, command-line tools, and websites built during my studies and work.',
+      subtitle: 'Software applications, developer tools, and web systems organized into real-world and coursework projects.',
+      realWorldTitle: 'Real-World Projects',
+      realWorldSubtitle: 'Web applications, desktop software, and developer tools built for production and practical use.',
+      courseworkTitle: 'Coursework Projects',
+      courseworkSubtitle: 'Public university coursework projects spanning cryptography, artificial intelligence, and software engineering.',
       viewDetails: 'View details',
       modalTitle: 'Project Information',
       architectureTitle: 'Technology and code structure',
       featuresTitle: 'Main features',
       close: 'Close',
       liveDemo: 'Open link',
+      download: 'Download',
       sourceCode: 'GitHub Repository',
       privateRepo: 'Private repository',
       clientProject: 'Client Project',
