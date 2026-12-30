@@ -30,10 +30,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setTheme(saved);
       applyThemeToDOM(saved);
     } else {
-      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      const initial = prefersLight ? 'light' : 'dark';
-      setTheme(initial);
-      applyThemeToDOM(initial);
+      setTheme('dark');
+      applyThemeToDOM('dark');
     }
   }, []);
 

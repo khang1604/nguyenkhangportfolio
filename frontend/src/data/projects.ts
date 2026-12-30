@@ -7,10 +7,12 @@ export type ProjectGroup = 'real-world' | 'coursework';
 
 export interface ProjectItem {
   id: string;
+  code: string;
   group: ProjectGroup;
   title: string;
   subtitle: LocalizedItem;
   category: string;
+  statusStamp: LocalizedItem;
   description: LocalizedItem;
   architecture: LocalizedItem;
   keyPoints: LocalizedItem[];
@@ -25,6 +27,7 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'doanhoi',
+    code: 'RW-01',
     group: 'real-world',
     title: 'Cổng Thông Tin Đoàn - Hội HUTECH',
     subtitle: {
@@ -32,6 +35,10 @@ export const PROJECTS: ProjectItem[] = [
       en: 'doanhoihutech.vn',
     },
     category: 'WEB APP',
+    statusStamp: {
+      vi: 'Vận hành',
+      en: 'Production',
+    },
     description: {
       vi: 'Trang thông tin điện tử và quản lý hoạt động của Đoàn Thanh niên – Hội Sinh viên Trường Đại học Công nghệ TP.HCM (HUTECH). Hệ thống phục vụ đăng tải tin tức, văn bản và thông tin sự kiện cho sinh viên.',
       en: 'Web portal and activity management system for the Youth Union and Student Association of HUTECH University. It publishes news, documents, and event information for students.',
@@ -64,6 +71,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'playmusic',
+    code: 'RW-02',
     group: 'real-world',
     title: 'PlayMusic Pro',
     subtitle: {
@@ -71,6 +79,10 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Event audio playback and soundboard software',
     },
     category: 'DESKTOP APP',
+    statusStamp: {
+      vi: 'Web & v2.2.2',
+      en: 'Web & v2.2.2',
+    },
     description: {
       vi: 'Phần mềm phát âm thanh và soundboard phục vụ kỹ thuật viên âm thanh chạy nhạc sự kiện, hội nghị và sân khấu trên Windows, Ubuntu Linux và trình duyệt web. Hỗ trợ gán phím tắt, cắt điểm vào/ra và đóng gói kịch bản thành một tệp duy nhất.',
       en: 'Audio playback and soundboard software for running live event, conference, and stage cues on Windows, Ubuntu Linux, and web browsers. Supports hotkey assignment, cue trimming, and single-file show packaging.',
@@ -104,6 +116,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'mycloud',
+    code: 'RW-03',
     group: 'real-world',
     title: 'MyCloud',
     subtitle: {
@@ -111,6 +124,10 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Chat-style cloud storage and password vault on Google Drive',
     },
     category: 'WEB APP',
+    statusStamp: {
+      vi: 'Trực tuyến',
+      en: 'Live',
+    },
     description: {
       vi: 'Ứng dụng web cá nhân lưu trữ ghi chú, hình ảnh, tệp tin và mật khẩu trực tiếp trên Google Drive của người dùng với giao diện nhắn tin nhiều kênh gọn nhẹ. Dữ liệu nhạy cảm được mã hóa ngay tại trình duyệt trước khi tải lên.',
       en: 'Personal web workspace for storing notes, images, files, and passwords directly on the user’s Google Drive through a multi-channel chat interface. Sensitive data is encrypted in the browser before upload.',
@@ -143,6 +160,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'multiagents',
+    code: 'RW-04',
     group: 'real-world',
     title: 'Multi Agents',
     subtitle: {
@@ -150,6 +168,10 @@ export const PROJECTS: ProjectItem[] = [
       en: 'CLI orchestrator for coding AI tools',
     },
     category: 'CLI TOOL',
+    statusStamp: {
+      vi: 'Mã nguồn mở',
+      en: 'Open Source',
+    },
     description: {
       vi: 'Công cụ dòng lệnh phối hợp các AI CLI (Antigravity, Codex, Claude Code, Copilot) để lập kế hoạch, viết mã, chạy kiểm thử và xem lại thay đổi ngay trên máy cục bộ.',
       en: 'Command-line tool that coordinates coding CLIs (Antigravity, Codex, Claude Code, Copilot) for planning, coding, running tests, and reviewing changes locally.',
@@ -181,6 +203,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'portfolio',
+    code: 'RW-05',
     group: 'real-world',
     title: 'NguyenKhangPortfolio',
     subtitle: {
@@ -188,13 +211,17 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Personal developer portfolio website',
     },
     category: 'WEB APP',
+    statusStamp: {
+      vi: 'Trực tuyến',
+      en: 'Live',
+    },
     description: {
-      vi: 'Trang web cá nhân tổng hợp thông tin kỹ năng, các dự án đã làm và biểu mẫu liên hệ, hỗ trợ chuyển đổi giao diện sáng/tối và tiếng Việt/tiếng Anh.',
-      en: 'Personal website summarizing skills, completed projects, and a contact form, with light/dark theme switching and Vietnamese/English language support.',
+      vi: 'Trang web cá nhân tổng hợp thông tin kỹ năng, các dự án đã làm và liên hệ trực tiếp, hỗ trợ chuyển đổi giao diện sáng/tối và tiếng Việt/tiếng Anh.',
+      en: 'Personal website summarizing skills, completed projects, and direct contact access, with light/dark theme switching and Vietnamese/English language support.',
     },
     architecture: {
-      vi: 'Xây dựng bằng Next.js 15 App Router, React 19 và Tailwind CSS v4. Dữ liệu nhập từ biểu mẫu liên hệ được kiểm tra bằng Zod. Trang web cấu hình các HTTP security headers (HSTS, X-Frame-Options, Permissions-Policy) và tạo mã nonce riêng cho mỗi request trong Middleware để áp dụng Content-Security-Policy.',
-      en: 'Built with Next.js 15 App Router, React 19, and Tailwind CSS v4. Contact form inputs are validated using Zod. Configures HTTP security headers (HSTS, X-Frame-Options, Permissions-Policy) and generates a per-request nonce in Middleware for Content-Security-Policy.',
+      vi: 'Xây dựng bằng Next.js 15 App Router, React 19 và Tailwind CSS v4. Trang web cấu hình các HTTP security headers (HSTS, X-Frame-Options, Permissions-Policy) và tạo mã nonce riêng cho mỗi request trong Middleware để áp dụng Content-Security-Policy.',
+      en: 'Built with Next.js 15 App Router, React 19, and Tailwind CSS v4. Configures HTTP security headers (HSTS, X-Frame-Options, Permissions-Policy) and generates a per-request nonce in Middleware for Content-Security-Policy.',
     },
     keyPoints: [
       {
@@ -206,11 +233,12 @@ export const PROJECTS: ProjectItem[] = [
         en: 'Adapts layout across desktop and mobile screens with a collapsible navigation menu',
       },
       {
-        vi: 'Kiểm tra hợp lệ dữ liệu biểu mẫu bằng Zod và cấu hình các header bảo mật HTTP',
-        en: 'Validates form fields with Zod and configures standard HTTP security headers',
+        vi: 'Cấu hình các header bảo mật HTTP và nonce CSP trên từng request trong Middleware',
+        en: 'Configures standard HTTP security headers and per-request CSP nonces in Middleware',
       },
     ],
-    tags: ['Next.js 15', 'React 19', 'Tailwind CSS', 'TypeScript', 'Zod'],
+    tags: ['Next.js 15', 'React 19', 'Tailwind CSS', 'TypeScript'],
+    demoUrl: 'https://nguyenkhang.is-a.dev',
     githubUrl: 'https://github.com/khang1604/nguyenkhangportfolio',
     metrics: {
       vi: 'Next.js 15 & Tailwind CSS • Sáng / Tối',
@@ -219,6 +247,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ecc',
+    code: 'CW-01',
     group: 'coursework',
     title: 'ECC-E2EE-Chat',
     subtitle: {
@@ -226,6 +255,10 @@ export const PROJECTS: ProjectItem[] = [
       en: 'End-to-end encrypted chat and ECC digital signatures',
     },
     category: 'WEB APP',
+    statusStamp: {
+      vi: 'Trực tuyến',
+      en: 'Live',
+    },
     description: {
       vi: 'Đồ án ứng dụng mật mã đường cong Elliptic trong truyền tin mã hóa đầu cuối và chữ ký số. Khóa bí mật, quá trình mã hóa và xác thực chữ ký chạy hoàn toàn tại trình duyệt trong khi máy chủ chỉ trung chuyển bản mã.',
       en: 'Coursework project applying Elliptic Curve Cryptography to end-to-end encrypted messaging and digital signatures. Private keys, encryption, and signature verification run entirely in the browser while the server relays ciphertext only.',
@@ -258,6 +291,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'timemanager',
+    code: 'CW-02',
     group: 'coursework',
     title: 'TimeManager AI',
     subtitle: {
@@ -265,6 +299,10 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Study and work shift scheduling with overload prediction',
     },
     category: 'AI / WEB APP',
+    statusStamp: {
+      vi: 'Trực tuyến',
+      en: 'Live',
+    },
     description: {
       vi: 'Đồ án môn Trí tuệ Nhân tạo hỗ trợ sinh viên tự động xếp lịch học, ca làm việc và cảnh báo nguy cơ quá tải. Hệ thống kết hợp thuật toán đồ thị, suy diễn tri thức, lập trình ràng buộc và học máy có giải thích.',
       en: 'Artificial Intelligence coursework assistant that automates study and work-shift scheduling and warns about overload risk. Combines graph algorithms, rule-based reasoning, constraint programming, and explainable machine learning.',
@@ -297,6 +335,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'inventory',
+    code: 'CW-03',
     group: 'coursework',
     title: 'VioWare — Smart Inventory Manager',
     subtitle: {
@@ -304,6 +343,10 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Multi-warehouse desktop application',
     },
     category: 'DESKTOP APP',
+    statusStamp: {
+      vi: 'Bộ cài v1.0.5',
+      en: 'v1.0.5',
+    },
     description: {
       vi: 'Đồ án quản lý kho xây dựng bằng C# và Windows Forms, phục vụ theo dõi hàng hóa tại nhiều kho. Hệ thống kết nối SQL Server, quản lý quy trình nhập/xuất và ghi nhận lịch sử thay đổi tồn kho.',
       en: 'Warehouse management application built with C# and Windows Forms for tracking goods across multiple warehouses. Connects to SQL Server, manages receipt/issue workflows, and records stock history.',

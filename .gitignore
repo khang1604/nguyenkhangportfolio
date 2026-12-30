@@ -48,6 +48,8 @@ coverage/
 
 # Agent Tools & Knowledge Graph Artifacts
 graphify-out/
+.impeccable/
+.interface-design/
 .system_generated/
 .task-observer/
 *.log
